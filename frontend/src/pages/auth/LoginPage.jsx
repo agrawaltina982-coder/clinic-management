@@ -1,14 +1,22 @@
 import { useState } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import toast from 'react-hot-toast';
 import { useAuth } from '../../context/AuthContext.jsx';
 import { homePathFor } from '../../components/RouteGuard.jsx';
 import DemoCredentials from '../../components/DemoCredentials.jsx';
 import { getErrorMessage } from '../../lib/errors.js';
 
+const ROLE_LABELS = { patient: 'Patient', doctor: 'Doctor', admin: 'Admin' };
+
 export default function LoginPage() {
-  const { login } = useAuth();
+  const { login, logout } = useAuth();
   const navigate = useNavigate();
+  const [params] = useSearchParams();
+
+  // The role chosen on the welcome page, e.g. /login?as=doctor
+  const requestedRole = ROLE_LABELS[params.get('as')] ? params.get('as') : null;
+  const roleLabel = requestedRole ? ROLE_LABELS[requestedRole] : null;
+
   const [form, setForm] = useState({ email: '', password: '' });
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState('');
@@ -19,7 +27,16 @@ export default function LoginPage() {
     setSubmitting(true);
     try {
       const user = await login(form.email, form.password);
-      toast.success('Signed in');
+
+      if (requestedRole && user.role !== requestedRole) {
+        await logout();
+        setError(
+          `This is a ${ROLE_LABELS[user.role]} account. Go back and choose "${ROLE_LABELS[user.role]}" to sign in.`
+        );
+        return;
+      }
+
+      toast.success(`Welcome, ${ROLE_LABELS[user.role]}`);
       navigate(homePathFor(user.role), { replace: true });
     } catch (err) {
       setError(getErrorMessage(err, 'Sign-in failed.'));
@@ -32,8 +49,13 @@ export default function LoginPage() {
     <div className="flex min-h-screen items-center justify-center bg-slate-50 p-4">
       <div className="w-full max-w-md space-y-4">
         <div className="card">
-          <h1 className="text-xl font-semibold text-slate-800">Sign in</h1>
-          <p className="mt-1 text-sm text-slate-500">Access your clinic account.</p>
+          <Link to="/" className="text-sm text-brand-700 hover:underline">← Choose a different role</Link>
+          <h1 className="mt-3 text-xl font-semibold text-slate-800">
+            {roleLabel ? `Sign in as ${roleLabel}` : 'Sign in'}
+          </h1>
+          <p className="mt-1 text-sm text-slate-500">
+            {roleLabel ? `Use your ${roleLabel.toLowerCase()} account.` : 'Access your clinic account.'}
+          </p>
 
           <form onSubmit={onSubmit} className="mt-5 space-y-4">
             <div>
@@ -68,12 +90,12 @@ export default function LoginPage() {
             </button>
           </form>
 
-          <p className="mt-4 text-center text-sm text-slate-600">
-            New patient?{' '}
-            <Link to="/register" className="font-medium text-brand-700 hover:underline">
-              Create an account
-            </Link>
-          </p>
+          {requestedRole !== 'admin' && requestedRole !== 'doctor' && (
+            <p className="mt-4 text-center text-sm text-slate-600">
+              New patient?{' '}
+              <Link to="/register" className="font-medium text-brand-700 hover:underline">Create an account</Link>
+            </p>
+          )}
         </div>
 
         <DemoCredentials onPick={(email, password) => setForm({ email, password })} />

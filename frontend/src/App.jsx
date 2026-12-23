@@ -1,3 +1,4 @@
+import LandingPage from './pages/LandingPage.jsx';
 import { Navigate, Route, Routes } from 'react-router-dom';
 import { useAuth } from './context/AuthContext.jsx';
 import { GuestOnly, RequireRole, homePathFor } from './components/RouteGuard.jsx';
@@ -26,7 +27,7 @@ function HomeRedirect() {
 export default function App() {
   return (
     <Routes>
-      <Route path="/" element={<HomeRedirect />} />
+      <Route path="/" element={<LandingPage />} />
 
       <Route element={<GuestOnly />}>
         <Route path="/login" element={<LoginPage />} />
