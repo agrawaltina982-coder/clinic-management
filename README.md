@@ -2,8 +2,7 @@
 
 A web app for booking clinic appointments. Patients book visits, doctors approve them and write consultation notes, and admins manage doctors, patients, and appointments. The system blocks double booking at both the API and database levels.
 
-Features
-
+Features :
 Role-based login for Admin, Doctor, and Patient
 Patient self-registration
 Doctor management (admin)
@@ -11,16 +10,14 @@ Slot picker with booked times disabled
 Approve, reject, complete, and cancel appointments
 Consultation notes and demo prescriptions
 Admin dashboard with live counts
-Tech Stack
 
+Tech Stack :
 React (Vite) · Tailwind CSS · Node.js · Express · MongoDB (Mongoose) · JWT
 
 Getting Started
-
 Requirements: Node.js 18 or newer, and a MongoDB database (a free MongoDB Atlas cluster works).
 
 1. Set up the backend
-
 bash
 cd backend
 cp .env.example .env
@@ -35,7 +32,6 @@ npm run dev
 The API runs at http://localhost:5000.
 
 2. Set up the frontend
-
 In a second terminal:
 
 bash
@@ -59,6 +55,7 @@ clinic-management/
 ├── frontend/    React app
 ├── docs/        API documentation (API.md)
 └── postman/     Postman collection and environment
+
 API and Testing
 Full endpoint reference: docs/API.md
 Import postman/clinic-management.postman_collection.json and the environment file into Postman to test every endpoint, including role checks and booking conflicts.
