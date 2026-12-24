@@ -13,7 +13,7 @@ Consultation notes and demo prescriptions
 Admin dashboard with live counts
 Tech Stack
 
-React (Vite) · Tailwind CSS · Node.js · Express · MongoDB (Mongoose) · JWT
+React (Vite) Â· Tailwind CSS Â· Node.js Â· Express Â· MongoDB (Mongoose) Â· JWT
 
 Getting Started
 
@@ -55,10 +55,10 @@ Patients can also create their own account from the welcome page.
 
 Project Structure
 clinic-management/
-├── backend/     Express API, MongoDB models, and seed script
-├── frontend/    React app
-├── docs/        API documentation (API.md)
-└── postman/     Postman collection and environment
+â”œâ”€â”€ backend/     Express API, MongoDB models, and seed script
+â”œâ”€â”€ frontend/    React app
+â”œâ”€â”€ docs/        API documentation (API.md)
+â””â”€â”€ postman/     Postman collection and environment
 API and Testing
 Full endpoint reference: docs/API.md
 Import postman/clinic-management.postman_collection.json and the environment file into Postman to test every endpoint, including role checks and booking conflicts.
